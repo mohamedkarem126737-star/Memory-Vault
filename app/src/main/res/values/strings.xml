@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Memory Vault</string>
+    <string name="auth_subtitle">Your private password-locked memory vault</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="continue_as_guest">Continue as Guest (Local Only)</string>
+    <string name="guest_mode_note">Note: Guest mode stores memories on this device only. Sign in with Google to back up and restore your memories across devices.</string>
+    <string name="create_memory_title">Create Memory</string>
+    <string name="memory_name_label">Memory Title</string>
+    <string name="memory_desc_label">Description / Note</string>
+    <string name="continue_button">Continue</string>
+    <string name="memories_section_title">Memories</string>
+    <string name="search_memories_hint">Search memories by title...</string>
+    <string name="empty_memories_title">No locked memories yet</string>
+    <string name="empty_memories_subtitle">Enter a memory title and description above, then tap Continue to lock it with a password.</string>
+    <string name="set_password_title">Lock Memory with Password</string>
+    <string name="password_label">Enter lock password</string>
+    <string name="confirm_password_label">Confirm password</string>
+    <string name="save_and_lock_button">Save &amp; Lock</string>
+    <string name="locked_success_headline">Memory Locked!</string>
+    <string name="locked_success_subtitle">Your memory is encrypted and safely locked with your password.</string>
+    <string name="unlock_memory_title">Unlock Memory</string>
+    <string name="enter_password_prompt">Enter the password to reveal this memory</string>
+    <string name="unlock_button">Unlock</string>
+    <string name="owner_console_title">Owner &amp; Dev Console</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+</resources>

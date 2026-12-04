@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile stored in Firestore",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "LockedMemory": {
+      "title": "LockedMemory",
+      "description": "User's private password-locked and AES-GCM encrypted memory",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Visible title of the locked memory"
+        },
+        "encryptedContent": {
+          "type": "string",
+          "description": "Base64 AES-256-GCM encrypted memory description"
+        },
+        "passwordSalt": {
+          "type": "string",
+          "description": "Base64 random salt used for PBKDF2 key derivation"
+        },
+        "passwordHash": {
+          "type": "string",
+          "description": "Base64 PBKDF2-HMAC-SHA256 verification digest"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "encryptedContent",
+        "passwordSalt",
+        "passwordHash",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Owner or developer team member assigned by the root owner",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Lowercase email address of the team member"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name or label for the team member"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "developer"],
+          "description": "Assigned role"
+        },
+        "addedByUid": {
+          "type": "string",
+          "description": "UID of the owner who added the member"
+        },
+        "addedByEmail": {
+          "type": "string",
+          "description": "Email of the owner who added the member"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "email",
+        "displayName",
+        "role",
+        "addedByUid",
+        "addedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppAnnouncement": {
+      "title": "AppAnnouncement",
+      "description": "App-wide notice banner configured by the owner",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Notice title"
+        },
+        "message": {
+          "type": "string",
+          "description": "Notice body message"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "description": "Email of the owner who updated the notice"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["title", "message", "updatedByEmail", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile document"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/LockedMemory" },
+      "description": "Strictly isolated per-user encrypted memories"
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Owner and developer role assignments"
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppAnnouncement" },
+      "description": "App-wide owner announcement config"
+    }
+  }
+}

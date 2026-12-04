@@ -1,0 +1,6 @@
+{
+  "name": "Memory Vault",
+  "description": "A private password-locked memories and notes app with Google cloud backup, local guest vault, and owner/developer team management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
